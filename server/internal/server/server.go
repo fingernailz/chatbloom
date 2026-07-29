@@ -3,6 +3,8 @@ package server
 import (
 	"log"
 	"net/http"
+
+	"github.com/fingernailz/chatbloom/internal/manager"
 )
 
 type Server struct {
@@ -11,10 +13,13 @@ type Server struct {
 
 func SetUpServer() *Server {
 
+	man := manager.NewManager()
+
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "../room/index.html")
 	})
+	mux.HandleFunc("GET /ws", man.ServerWS)
 
 	return &Server{
 		s: mux,
