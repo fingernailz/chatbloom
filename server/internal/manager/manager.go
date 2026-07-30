@@ -3,7 +3,9 @@ package manager
 import (
 	"log"
 	"net/http"
+	"sync"
 
+	"github.com/fingernailz/chatbloom/internal/types"
 	"github.com/gorilla/websocket"
 )
 
@@ -15,10 +17,14 @@ var (
 )
 
 type Manager struct {
+	Client  types.ClientList
+	RWMutex *sync.RWMutex
 }
 
 func NewManager() *Manager {
-	return &Manager{}
+	return &Manager{
+		Client: make(types.ClientList),
+	}
 }
 
 func (m *Manager) ServerWS(w http.ResponseWriter, r *http.Request) {
