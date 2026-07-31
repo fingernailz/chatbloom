@@ -1,18 +1,24 @@
 package client
 
 import (
-	"github.com/fingernailz/chatbloom/internal/manager"
+	"github.com/fingernailz/chatbloom/internal/types"
 	"github.com/gorilla/websocket"
 )
 
 type Client struct {
 	Connection *websocket.Conn
-	Man        *manager.Manager
+	Man        types.ClientManager
 }
 
-func NewClient(conn *websocket.Conn, man *manager.Manager) *Client {
-	return &Client{
+func (c Client) test() {}
+
+func NewClient(conn *websocket.Conn, man types.ClientManager) Client {
+	return Client{
 		Connection: conn,
 		Man:        man,
 	}
+}
+
+func (c Client) Close() {
+	c.Connection.Close()
 }

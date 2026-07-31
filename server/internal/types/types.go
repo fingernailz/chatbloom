@@ -1,5 +1,10 @@
 package types
 
-import "github.com/fingernailz/chatbloom/internal/client"
+type ClientList map[*Client]bool
+type Client interface {
+	Close()
+}
 
-type ClientList map[*client.Client]bool
+type ClientManager interface {
+	RemoveClient(cli Client)
+}
