@@ -39,6 +39,9 @@ func (m *Manager) ServerWS(w http.ResponseWriter, r *http.Request) {
 
 	client := client.NewClient(conn, m)
 	m.AddClient(client)
+
+	go client.ReadMessages()
+	go client.WriteMessages()
 }
 
 func (m *Manager) AddClient(cli types.Client) {

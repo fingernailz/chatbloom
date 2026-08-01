@@ -17,7 +17,7 @@
         
         <br>
 
-        <textarea placeholder = "Chatbloom" class = "messagearea" id = "chatmessages" readonly name = "textmessages" rows="4" cols="59"></textarea>
+        <textarea placeholder = "Chatbloom" class = "messagearea" id="chatmessages" readonly name = "textmessages" rows="4" cols="59"></textarea>
 
         <br>
 
@@ -43,8 +43,10 @@
             var message = document.getElementById("message");
 
             if (message != null) {
-                console.log(message)
+                conn.send(message.value)
             }
+
+            message.value= ""
 
             return false
         }
@@ -56,6 +58,17 @@
             if (window["WebSocket"]) {
                 console.log("WebSocket is available as of now")
                 conn = new WebSocket("ws://" + document.location.host + "/ws")
+
+                conn.onmessage = function (msg) {
+                    console.log(msg)
+
+                    if (msg == null) {
+                        return
+                    }
+
+                    document.getElementById("chatmessages").value += "\n" + msg.data
+                }
+
             } else {
                 console.log("Error with web sockets")
             }
